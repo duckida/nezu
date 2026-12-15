@@ -1,5 +1,5 @@
 // this function is AI generated
-export function bboxOf(points: number[][], size: number): BBox {
+export function getBoundingBox(points: number[][], size: number): BBox {
   if (points.length === 0) return [0, 0, 0, 0]
 
   let minX = Infinity
