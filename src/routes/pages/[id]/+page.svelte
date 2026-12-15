@@ -1,10 +1,11 @@
 <script lang="ts">
-    import { getStroke } from 'perfect-freehand'
+    import { getStroke } from 'perfect-freehand';
+    import { getPathFromStroke } from '#lib/parseDrawing.ts';
 
     let points = $state<number[][]>([]) // this means a reactive variable, with type a `2d array of numbers`, initialized as []
-    const pathData = 'M10,10 Q20,50 60,60 T110,10 Z'
-</script>
 
+    const pathData = getPathFromStroke(points); // convert the stroke from perfect freehand into svg/canvas
+</script>
 
 <svg
   style="display: block; width: 100vw; height: 100vh; background: #fff;"

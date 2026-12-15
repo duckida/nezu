@@ -1,6 +1,6 @@
 const average = (a, b) => (a + b) / 2
 
-function getPathFromStroke(points: number[][] , closed = true) {
+export function getPathFromStroke(points: number[][] , closed = true) {
   const len = points.length
 
   if (len < 4) {
