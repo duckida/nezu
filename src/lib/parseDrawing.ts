@@ -1,6 +1,8 @@
-const average = (a, b) => (a + b) / 2
+import { getStroke } from 'perfect-freehand'
 
-export function getPathFromStroke(points: number[][] , closed = true) {
+const average = (a:number, b:number) => (a + b) / 2
+
+export function outlineToPath(points: number[][] , closed = true) {
   const len = points.length
 
   if (len < 4) {
@@ -31,4 +33,18 @@ export function getPathFromStroke(points: number[][] , closed = true) {
   }
 
   return result
+}
+
+// this function written by ai:
+export function pointsToPath(points: number[][], thickness: number): string {
+  if (points.length < 2) return ''
+
+  const outline = getStroke(points, {
+    size: thickness,
+    thinning: 0.5,
+    smoothing: 0.5,
+    streamline: 0.5,
+  })
+
+  return outlineToPath(outline)
 }

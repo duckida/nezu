@@ -1,6 +1,7 @@
 <script lang="ts">
-    import { getPathFromStroke } from '#lib/parseDrawing.ts';
+    import { pointsToPath } from '#lib/parseDrawing.ts';
     import { getBoundingBox } from '#lib/boundingBox.ts';
+    import type { BBox } from '#lib/boundingBox.ts';
 
     // type definitions:
     type Settings = {
@@ -17,23 +18,26 @@
     type Stroke = Draft & { // everything in draft + more stuff
       id: string,
       svgData: string,
-      boundingBox: [number, number, number, number] // startX, startY, width, height
+      boundingBox: BBox // minX, minY, maxX, maxY
     }
 
     // settings
     let settings = $state({
       color: "#000000",
-      thickness: 1
+      thickness: 16
     })
 
     // stroke variables
     let allStrokes = $state<Stroke[]>([]) // array of the strokes + colors + thicknesses
     let currentStroke = $state<Draft | null>(null)
 
-    let pathData = $derived(getPathFromStroke(currentStroke.points)); // convert the stroke from perfect freehand into svg/canvas
+    let pathData = $derived.by(() => {
+      if (!currentStroke || currentStroke.points.length < 2) return '' // there's no current stroke so return nothing
+      else return pointsToPath(currentStroke.points, currentStroke.thickness) // otherwise return the path
+    }) // convert the stroke from perfect freehand into svg/canvas
 
     function startStroke(event: PointerEvent) { // this happens when the pen is pressed down for the first time
-      if (event.buttons !== 1) return // if it's more than 1 button then skip because it's a move action from mouse
+      if (!(event.buttons & 1)) return // if it's more than 1 button then skip because it's a move action from mouse
       const svg = event.currentTarget as SVGSVGElement
       svg.setPointerCapture(event.pointerId)
 
@@ -45,24 +49,21 @@
     }
 
     function extendStroke(event: PointerEvent) { // this happens when the pen is moved
-      if (event.buttons !== 1) return
-      const svg = event.currentTarget as SVGSVGElement
-      svg.setPointerCapture(event.pointerId)
+      if (!(event.buttons & 1) || !currentStroke) return // & means at least left click is there (bitwise smth), the other one checks currentstroke exists
       currentStroke.points.push([event.pageX, event.pageY, event.pressure || 0.5]) // add to the list
     }
 
     function endStroke(event: PointerEvent) {
-      if (currentStroke == null) return // make sure we don't push an empty stroke
-
       const c = currentStroke; // make a copy then reset
       currentStroke = null;
+      if (c == null || c.points.length < 2) return // make sure we don't push an empty stroke or 1-point stroke
 
       const finishedStroke: Stroke = {
         id: crypto.randomUUID(),
         points: c.points,
         color: c.color,
         thickness: c.thickness,
-        svgData: getPathFromStroke(c.points),
+        svgData: pointsToPath(c.points, c.thickness),
         boundingBox: getBoundingBox(c.points, c.thickness)
       }
 
@@ -71,11 +72,17 @@
 </script>
 
 <svg
-  style="width: 100%; height: 100%; background: #fff; touch-action: none;"
+  style="display: block; width: 100%; height: 100vh; background: #fff; touch-action: none;"
   onpointerdown={startStroke}
   onpointermove={extendStroke}
   onpointercancel={endStroke}
   onpointerup={endStroke}
 >
-  <path d={pathData} fill="black" />
+  {#each allStrokes as s (s.id)} <!-- for each stroke (identified by ID)-->
+    <path d={s.svgData} fill={s.color} /> <!-- plot its path-->
+  {/each}
+
+  {#if pathData && currentStroke} <!-- if the current draft stroke exists and has a pathdata-->
+    <path d={pathData} fill={currentStroke.color} /> <!-- also draw that-->
+  {/if}
 </svg>

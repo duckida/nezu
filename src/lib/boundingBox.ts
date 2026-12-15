@@ -1,4 +1,5 @@
 // this function is AI generated
+export type BBox = [number, number, number, number] // minX, minY, maxX, maxY
 export function getBoundingBox(points: number[][], size: number): BBox {
   if (points.length === 0) return [0, 0, 0, 0]
 
