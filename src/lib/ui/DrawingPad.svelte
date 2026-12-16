@@ -1,6 +1,6 @@
 <script lang="ts">
-    import { pointsToPath } from '#lib/parseDrawing.ts';
-    import { getBoundingBox, type BBox } from '#lib/boundingBox.ts';
+    import { pointsToPath } from '#lib/utility/parseDrawing.ts';
+    import { getBoundingBox, type BBox } from '#lib/utility/boundingBox.ts';
 
     function toLocal(e: PointerEvent, svg: SVGSVGElement): number[] { // this function is ai-generated
       const r = svg.getBoundingClientRect()

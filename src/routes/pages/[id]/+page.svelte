@@ -1,5 +1,11 @@
 <script lang="ts">
-	import DrawingPad from "#lib/DrawingPad.svelte";
+	import DrawingPad from "#lib/ui/DrawingPad.svelte";
 </script>
 
-<DrawingPad/>
+<style>
+</style>
+
+<div class="zstack">
+    <p>Hiii!</p>
+    <DrawingPad/>
+</div>
