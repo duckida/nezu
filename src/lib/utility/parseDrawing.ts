@@ -41,9 +41,9 @@ export function pointsToPath(points: number[][], thickness: number): string {
 
   const outline = getStroke(points, {
     size: thickness,
-    thinning: 0.5,
+    thinning: 0.1,
     smoothing: 0.5,
-    streamline: 0.5,
+    streamline: 0.2,
   })
 
   return outlineToPath(outline)

@@ -6,6 +6,8 @@
 <style>
     .z-stack {
         display:grid;
+        width: 100vw;
+        height: 100vh;
     }
 
     /* puts them all in the same grid box so they go ontop of each other */

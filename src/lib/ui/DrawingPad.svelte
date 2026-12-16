@@ -2,7 +2,9 @@
     import { pointsToPath } from '#lib/utility/parseDrawing.ts';
     import { getBoundingBox, type BBox } from '#lib/utility/boundingBox.ts';
 
-    function toLocal(e: PointerEvent, svg: SVGSVGElement): number[] { // this function is ai-generated
+    let svg: SVGSVGElement;
+
+    function toLocal(e: PointerEvent): number[] { // this function is ai-generated
       const r = svg.getBoundingClientRect()
       return [e.clientX - r.left, e.clientY - r.top, e.pressure || 0.5]
     }
@@ -42,22 +44,24 @@
 
     function startStroke(event: PointerEvent) { // this happens when the pen is pressed down for the first time
       if (!(event.buttons & 1)) return // if it's more than 1 button then skip because it's not a draw action
-      const svg = event.currentTarget as SVGSVGElement
-      svg.setPointerCapture(event.pointerId)
+      if (event.pointerType != "pen") return;
+      if (!svg) return
 
       currentStroke = { // initialize the currentstroke as a draft instead of null
         thickness: settings.thickness,
         color: settings.color,
-        points: [toLocal(event, svg)] // the event converted to local position on the page
+        points: [toLocal(event)] // the event converted to local position on the page
       };
     }
 
     function extendStroke(event: PointerEvent) { // this happens when the pen is moved
       if (!(event.buttons & 1) || !currentStroke) return // & means at least left click is there (bitwise smth), the other one checks currentstroke exists
-      currentStroke.points.push(toLocal(event, event.currentTarget as SVGSVGElement)) // add to the list
+      if (event.pointerType != "pen") return; // make sure it's a pen
+      currentStroke.points.push(toLocal(event)) // add to the list
     }
 
     function endStroke(event: PointerEvent) {
+      if (event.pointerType != "pen") return; // make sure it's a pen
       const c = $state.snapshot(currentStroke) // make a snapshot (prevent it proxying) then reset
       currentStroke = null;
       if (c == null || c.points.length < 2) return // make sure we don't push an empty stroke or 1-point stroke
@@ -73,14 +77,20 @@
 
       allStrokes.push(finishedStroke)
     }
+
+    // pen activation/release
+    let { penActive = false } = $props(); // gets the penactive from the props (things passed in)
 </script>
 
-<svg
-  style="display: block; width: 100%; height: 100vh; background: none; touch-action: none;"
+<svelte:window
   onpointerdown={startStroke}
   onpointermove={extendStroke}
-  onpointercancel={endStroke}
   onpointerup={endStroke}
+  onpointercancel={endStroke}
+/>
+
+<svg bind:this={svg}
+  style="display: block; width: 100%; height: 100%; background: none; touch-action: none; pointer-events:  {penActive ? 'auto' : 'none'};"
 >
   {#each allStrokes as s (s.id)} <!-- for each stroke (identified by ID)-->
     <path d={s.svgData} fill={s.color} /> <!-- plot its path-->
