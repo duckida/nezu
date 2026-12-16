@@ -76,7 +76,7 @@
 </script>
 
 <svg
-  style="display: block; width: 100%; height: 100vh; background: #fff; touch-action: none;"
+  style="display: block; width: 100%; height: 100vh; background: none; touch-action: none;"
   onpointerdown={startStroke}
   onpointermove={extendStroke}
   onpointercancel={endStroke}
