@@ -1,5 +1,6 @@
 <script lang="ts">
 	import DrawingPad from "#lib/ui/DrawingPad.svelte";
+	import PenToolbar from "#lib/ui/PenToolbar.svelte";
 	import Sidebar from "#lib/ui/Sidebar.svelte";
 	import WritingPad from "#lib/ui/WritingPad.svelte";
 	import ZStack from "#lib/ui/ZStack.svelte";
@@ -36,5 +37,6 @@
     <ZStack>
         <WritingPad/>
         <DrawingPad {penActive}/>
+        <PenToolbar/>
     </ZStack>
 </div>
