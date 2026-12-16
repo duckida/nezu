@@ -18,6 +18,9 @@
 	function handleWindowPointerEnd() {
 		penActive = false;
 	}
+
+	let color = $state('#000000');
+    let thickness = $state(6);
 </script>
 
 <style>
@@ -36,7 +39,7 @@
 <Sidebar/>
     <ZStack>
         <WritingPad/>
-        <DrawingPad {penActive}/>
-        <PenToolbar/>
+        <DrawingPad {penActive} {color} {thickness}/>
+        <PenToolbar bind:color bind:thickness />
     </ZStack>
 </div>

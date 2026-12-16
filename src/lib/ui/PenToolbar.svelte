@@ -1,8 +1,8 @@
 <script>
     import Icon from "@iconify/svelte";
 
-    let color = $state("#ffffff")
-    let thickness = $state(6)
+    let { color = $bindable(), thickness = $bindable() } = $props();
+
 </script>
 <style>
     .toolbar-container {

@@ -2,6 +2,8 @@
     import { pointsToPath } from '#lib/utility/parseDrawing.ts';
     import { getBoundingBox, type BBox } from '#lib/utility/boundingBox.ts';
 
+    let { penActive = false, color = "#ffffff", thickness = 6 } = $props(); // get input props
+
     let svg: SVGSVGElement;
 
     function toLocal(e: PointerEvent): number[] { // this function is ai-generated
@@ -27,12 +29,6 @@
       boundingBox: BBox // minX, minY, maxX, maxY
     }
 
-    // settings
-    let settings = $state({
-      color: "#000000",
-      thickness: 12
-    })
-
     // stroke variables
     let allStrokes = $state<Stroke[]>([]) // array of the strokes + colors + thicknesses
     let currentStroke = $state<Draft | null>(null)
@@ -48,8 +44,8 @@
       if (!svg) return
 
       currentStroke = { // initialize the currentstroke as a draft instead of null
-        thickness: settings.thickness,
-        color: settings.color,
+        thickness: thickness,
+        color: color,
         points: [toLocal(event)] // the event converted to local position on the page
       };
     }
@@ -77,9 +73,6 @@
 
       allStrokes.push(finishedStroke)
     }
-
-    // pen activation/release
-    let { penActive = false } = $props(); // gets the penactive from the props (things passed in)
 </script>
 
 <svelte:window
