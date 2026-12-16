@@ -32,6 +32,8 @@
 		"vite": "^8.3.8"
 	},
 	"dependencies": {
+		"@fontsource/line-seed-jp": "^5.3.3",
+		"@fontsource/nanum-gothic-coding": "^5.3.1",
 		"perfect-freehand": "^1.2.3"
 	}
 }
