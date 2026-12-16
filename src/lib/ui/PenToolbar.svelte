@@ -1,4 +1,8 @@
 <script>
+    import Icon from "@iconify/svelte";
+
+    let color = $state("#ffffff")
+    let thickness = $state(6)
 </script>
 <style>
     .toolbar-container {
@@ -11,14 +15,23 @@
         right:5px;
         bottom: 5px;
         text-align: center;
+        padding-bottom: 10px;
+        padding-top: 10px;
     }
     .color-square {
         height: 40px;
         width: 40px;
     }
+    :global(.icon) {
+        display: block;
+        margin: auto;
+        width: 30px;
+        height: 30px;
+        color: darkgray;
+    }
 </style>
 
 <div class="toolbar-container">
-    <input type="color" class="color-square">
-
+    <input type="color" bind:value={color} class="color-square">
+    <Icon icon="ic:baseline-edit" class="icon"/>
 </div>

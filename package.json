@@ -34,6 +34,7 @@
 	"dependencies": {
 		"@fontsource/line-seed-jp": "^5.3.3",
 		"@fontsource/nanum-gothic-coding": "^5.3.1",
+		"@iconify/svelte": "^5.2.5",
 		"perfect-freehand": "^1.2.3"
 	}
 }
