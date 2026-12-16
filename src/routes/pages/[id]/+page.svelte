@@ -1,5 +1,6 @@
 <script lang="ts">
 	import DrawingPad from "#lib/ui/DrawingPad.svelte";
+	import Sidebar from "#lib/ui/Sidebar.svelte";
 	import WritingPad from "#lib/ui/WritingPad.svelte";
 	import ZStack from "#lib/ui/ZStack.svelte";
 
@@ -19,6 +20,9 @@
 </script>
 
 <style>
+    .main-panel {
+        display:flex;
+    }
 </style>
 
 <svelte:window
@@ -27,7 +31,10 @@
 	onpointercancel={handleWindowPointerEnd}
 />
 
-<ZStack>
-    <WritingPad/>
-    <DrawingPad {penActive}/>
-</ZStack>
+<div class="main-panel">
+<Sidebar/>
+    <ZStack>
+        <WritingPad/>
+        <DrawingPad {penActive}/>
+    </ZStack>
+</div>
