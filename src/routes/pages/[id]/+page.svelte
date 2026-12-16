@@ -1,7 +1,11 @@
 <script lang="ts">
     import { pointsToPath } from '#lib/parseDrawing.ts';
-    import { getBoundingBox } from '#lib/boundingBox.ts';
-    import type { BBox } from '#lib/boundingBox.ts';
+    import { getBoundingBox, type BBox } from '#lib/boundingBox.ts';
+
+    function toLocal(e: PointerEvent, svg: SVGSVGElement): number[] { // this function is ai-generated
+      const r = svg.getBoundingClientRect()
+      return [e.clientX - r.left, e.clientY - r.top, e.pressure || 0.5]
+    }
 
     // type definitions:
     type Settings = {
@@ -24,7 +28,7 @@
     // settings
     let settings = $state({
       color: "#000000",
-      thickness: 16
+      thickness: 12
     })
 
     // stroke variables
@@ -37,24 +41,24 @@
     }) // convert the stroke from perfect freehand into svg/canvas
 
     function startStroke(event: PointerEvent) { // this happens when the pen is pressed down for the first time
-      if (!(event.buttons & 1)) return // if it's more than 1 button then skip because it's a move action from mouse
+      if (!(event.buttons & 1)) return // if it's more than 1 button then skip because it's not a draw action
       const svg = event.currentTarget as SVGSVGElement
       svg.setPointerCapture(event.pointerId)
 
       currentStroke = { // initialize the currentstroke as a draft instead of null
         thickness: settings.thickness,
         color: settings.color,
-        points: [[event.pageX, event.pageY, event.pressure || 0.5]]
+        points: [toLocal(event, svg)] // the event converted to local position on the page
       };
     }
 
     function extendStroke(event: PointerEvent) { // this happens when the pen is moved
       if (!(event.buttons & 1) || !currentStroke) return // & means at least left click is there (bitwise smth), the other one checks currentstroke exists
-      currentStroke.points.push([event.pageX, event.pageY, event.pressure || 0.5]) // add to the list
+      currentStroke.points.push(toLocal(event, event.currentTarget as SVGSVGElement)) // add to the list
     }
 
     function endStroke(event: PointerEvent) {
-      const c = currentStroke; // make a copy then reset
+      const c = $state.snapshot(currentStroke) // make a snapshot (prevent it proxying) then reset
       currentStroke = null;
       if (c == null || c.points.length < 2) return // make sure we don't push an empty stroke or 1-point stroke
 
