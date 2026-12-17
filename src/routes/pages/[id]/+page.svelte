@@ -10,6 +10,7 @@
 	function handleWindowPointerDown(event: PointerEvent) {
 		if (event.pointerType == "pen") {
 			penActive = true;
+			event.preventDefault();
 		} else {
 			penActive = false;
 		}
@@ -38,8 +39,8 @@
 <div class="main-panel">
 <Sidebar/>
     <ZStack>
-        <WritingPad/>
-        <DrawingPad {penActive} {color} {thickness}/>
-        <PenToolbar bind:color bind:thickness />
+        <div class="writing-pad-layer"><WritingPad /></div>
+        <div class="drawing-pad-layer"><DrawingPad {penActive} {color} {thickness} /></div>
+        <div class="toolbar-layer"><PenToolbar bind:color bind:thickness /></div>
     </ZStack>
 </div>

@@ -1,39 +1,60 @@
 <script lang="ts">
-  import '@fontsource/line-seed-jp';
+    import "./writing-styles.css";
 
-  import { onMount, onDestroy } from 'svelte'
-  import { Editor } from '@tiptap/core'
-  import { StarterKit } from '@tiptap/starter-kit'
-  import { ListItem, TaskItem, TaskList } from '@tiptap/extension-list'
-  import { TextStyle, Color } from '@tiptap/extension-text-style'
+    import { Color } from '@tiptap/extension-text-style'
+    import { ListItem, TaskItem, TaskList } from '@tiptap/extension-list'
+    import { TextStyle } from '@tiptap/extension-text-style'
+    import StarterKit from "@tiptap/starter-kit";
+    import { Editor } from "@tiptap/core";
+    import { onMount } from "svelte";
 
-  let element = $state()
-  let editorState = $state({editor: null})
+    // oxlint-disable-next-line
+    let element;
+    let editor;
 
-  onMount(() => {
-    editorState.editor = new Editor({
-      element: element,
-      extensions: [
-        StarterKit,
-        Color.configure({ types: [TextStyle.name, ListItem.name] }),
-        TextStyle.configure({ types: [ListItem.name] }),
-        TaskItem.configure({ nested: true }),
-        TaskList,
-      ],
-      content: `
-        <h1>Hello Svelte! 🌍️ </h1>
-        <p>This editor is running in Svelte.</p>
-        <p>Select some text to see the bubble menu popping up.</p>
-      `,
-      onTransaction: ({ editor }) => {
-        // Update the state signal to force a re-render
-        editorState = { editor }
-      },
-    })
-  })
-  onDestroy(() => {
-    editorState.editor?.destroy()
-  })
+    onMount(() => {
+      editor = new Editor({
+        element: element,
+        extensions: [
+          Color.configure({ types: [TextStyle.name, ListItem.name] }),
+          TextStyle.configure({ types: [ListItem.name] }),
+          StarterKit,
+          TaskItem.configure({ nested: true }),
+          TaskList,
+        ],
+        content: `
+              <h2>
+                Hi there,
+              </h2>
+              <p>
+                this is a <em>basic</em> example of <strong>Tiptap</strong>.
+              </p>
+              <ul>
+                <li>
+                  That’s a bullet list with one
+                </li>
+                <li>
+                  or two list items.
+                </li>
+              </ul>
+              <pre><code class="language-css">
+              .nezu {
+    display: everything;
+  }
+  </code></pre>
+              <blockquote>
+                Everyone loses it at some point
+                <br />
+                — Julia's Law
+              </blockquote>
+            `,
+        onTransaction: () => {
+          // force re-render so `editor.isActive` works as expected
+          // oxlint-disable-next-line no-self-assign
+          editor = editor;
+        },
+      });
+    });
 </script>
 
 <style>
@@ -61,25 +82,5 @@
 </style>
 
 <div style="position: relative" class="app">
-  {#if editorState.editor}
-    <div class="fixed-menu">
-      <button
-        onclick={() => editorState.editor.chain().focus().toggleHeading({ level: 1 }).run()}
-        class:active={editorState.editor.isActive('heading', { level: 1 })}
-      >
-        H1
-      </button>
-      <button
-        onclick={() => editorState.editor.chain().focus().toggleHeading({ level: 2 }).run()}
-        class:active={editorState.editor.isActive('heading', { level: 2 })}
-      >
-        H2
-      </button>
-      <button onclick={() => editorState.editor.chain().focus().setParagraph().run()} class:active={editorState.editor.isActive('paragraph')}>
-        P
-      </button>
-    </div>
-  {/if}
-
-  <div bind:this={element}></div>
+  <div bind:this={element} ></div>
 </div>
