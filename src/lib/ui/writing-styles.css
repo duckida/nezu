@@ -1,0 +1,167 @@
+/* this file is currently ai generated, please rewrite soon */
+/* Basic editor styles */
+.tiptap {
+  --tt-gray: #9ca3af;
+  --tt-lightgray: #e5e7eb;
+  --tt-code-bg: mediumpurple;
+  --tt-code-fg: #000;
+  --tt-pre-bg: #000;
+  --tt-pre-fg: #fff;
+
+  line-height: 1.7;
+  overflow-wrap: break-word;
+  padding:10px;
+  height: 100%;
+}
+
+.tiptap > :first-child { margin-top: 0; }
+.tiptap > :last-child  { margin-bottom: 0; }
+
+.tiptap p { margin: 1em 0; }
+
+/* ---------- Lists ---------- */
+.tiptap ul,
+.tiptap ol {
+  padding-left: 1.5rem;
+  margin: 1.25rem 0;
+  list-style-position: outside;
+}
+
+.tiptap ul li + li,
+.tiptap ol li + li { margin-top: 0.25em; }
+
+.tiptap ul li > p,
+.tiptap ol li > p {
+  margin-top: 0.25em;
+  margin-bottom: 0.25em;
+}
+
+.tiptap ul li > p:first-child,
+.tiptap ol li > p:first-child { margin-top: 0; }
+
+.tiptap ul li > p:last-child,
+.tiptap ol li > p:last-child { margin-bottom: 0; }
+
+.tiptap ul { list-style-type: disc; }
+.tiptap ol { list-style-type: decimal; }
+
+.tiptap ul ul,
+.tiptap ol ul { list-style-type: circle; }
+
+.tiptap ul ul ul,
+.tiptap ol ul ul { list-style-type: square; }
+
+.tiptap ol ol { list-style-type: lower-alpha; }
+.tiptap ol ol ol { list-style-type: lower-roman; }
+
+.tiptap li::marker { color: var(--tt-gray); }
+
+/* ---------- Task lists ---------- */
+/* Must come after the generic ul/ol rules above. */
+.tiptap ul[data-type="taskList"] {
+  list-style: none;
+  padding-left: 0;   /* 1.5rem to line checkboxes up with bullet text */
+}
+
+.tiptap ul[data-type="taskList"] li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+}
+
+.tiptap ul[data-type="taskList"] li > label {
+  flex: 0 0 auto;
+  user-select: none;
+  margin-top: 0.35em;
+}
+
+.tiptap ul[data-type="taskList"] li > label input {
+  cursor: pointer;
+  margin: 0;
+}
+
+.tiptap ul[data-type="taskList"] li > div { flex: 1 1 auto; }
+
+.tiptap ul[data-type="taskList"] li > div > p:first-child { margin-top: 0; }
+.tiptap ul[data-type="taskList"] li > div > p:last-child  { margin-bottom: 0; }
+
+/* A task list nested inside a task list stays a block. */
+.tiptap ul[data-type="taskList"] ul[data-type="taskList"] { display: block; }
+
+/* ---------- Headings ---------- */
+.tiptap h1,
+.tiptap h2,
+.tiptap h3,
+.tiptap h4,
+.tiptap h5,
+.tiptap h6 {
+  line-height: 1.1;
+  margin-top: 2.5rem;
+  margin-bottom: 0.75rem;
+  text-wrap: pretty;
+  font-family: 'LINE Seed JP', sans-serif;
+}
+
+.tiptap h1,
+.tiptap h2 {
+  margin-top: 3.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.tiptap h1 { font-size: 1.4rem; }
+.tiptap h2 { font-size: 1.2rem; }
+.tiptap h3 { font-size: 1.1rem; }
+.tiptap h4,
+.tiptap h5,
+.tiptap h6 { font-size: 1rem; }
+
+/* ---------- Code ---------- */
+.tiptap code {
+  font-family: 'JetBrainsMono', ui-monospace, SFMono-Regular, monospace;
+  background-color: var(--tt-code-bg);
+  color: var(--tt-code-fg);
+  border-radius: 0.4rem;
+  font-size: 0.85em;
+  padding: 0.2em 0.35em;
+}
+
+.tiptap pre {
+  background: var(--tt-pre-bg);
+  color: var(--tt-pre-fg);
+  font-family: 'JetBrainsMono', ui-monospace, SFMono-Regular, monospace;
+  border-radius: 0.5rem;
+  margin: 1.5rem 0;
+  padding: 0.75rem 1rem;
+  overflow-x: auto;
+  tab-size: 2;
+}
+
+.tiptap pre code {
+  background: none;
+  color: inherit;
+  font-size: 0.8em;
+  padding: 0;
+}
+
+/* ---------- Quote, rule ---------- */
+.tiptap blockquote {
+  border-left: 3px solid var(--tt-gray);
+  margin: 1.5rem 0;
+  padding-left: 1rem;
+}
+
+.tiptap hr {
+  border: none;
+  border-top: 1px solid var(--tt-lightgray);
+  margin: 2rem 0;
+}
+
+/* ---------- Placeholder ---------- */
+/* Only shows if the Placeholder extension is configured. */
+.tiptap p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  color: var(--tt-gray);
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
