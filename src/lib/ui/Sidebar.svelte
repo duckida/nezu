@@ -3,7 +3,7 @@
 </script>
 <style>
     .sidebar-container {
-        background-color: gainsboro;
+        background-color: #F5F5F5;
         width: 20vw;
     }
     h1 {
