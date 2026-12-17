@@ -7,8 +7,9 @@
 
   function getParagraph() { // gets the currently active paragraph
     const sel = getSelection();
+    if (!sel || sel.rangeCount === 0) return "";
     const node = sel.anchorNode;
-    if (!node || node === editor || !editor.contains(node)) return null; // make sure smth exists, it's not the whole div, and it's not smth outside
+    if (!node || node === editor || !editor.contains(node)) return ""; // make sure smth exists, it's not the whole div, and it's not smth outside
     return node
   }
 
@@ -31,6 +32,14 @@
         font-family: 'LINE Seed JP', sans-serif;;
         margin: 2%;
         outline: 0px solid transparent;
+    }
+    .slash-command-popup {
+        background-color: #fcfcfc;
+        border-radius: 10px;
+        box-shadow: 0px 0px 8px 1px #E8E8E8;
+        padding: 10px;
+        width:10vw;
+        height: 5vh;
     }
 </style>
 
