@@ -5,6 +5,8 @@
     .sidebar-container {
         background-color: gainsboro;
         width: 20vw;
+        position:fixed;
+        height: 100%;
     }
     h1 {
         font-family: 'LINE Seed JP', sans-serif;
