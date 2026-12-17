@@ -35,6 +35,11 @@
 		"@fontsource/line-seed-jp": "^5.3.3",
 		"@fontsource/nanum-gothic-coding": "^5.3.1",
 		"@iconify/svelte": "^5.2.5",
+		"@tiptap/core": "^3.35.2",
+		"@tiptap/extension-bubble-menu": "^3.35.2",
+		"@tiptap/extension-text-style": "^3.35.2",
+		"@tiptap/pm": "^3.35.2",
+		"@tiptap/starter-kit": "^3.35.2",
 		"perfect-freehand": "^1.2.3"
 	}
 }
