@@ -1,9 +1,7 @@
 <script lang="ts">
     import Icon from "@iconify/svelte";
 
-    let { color = $bindable(), thickness = $bindable(), mode = $bindable() } = $props();
-
-    let settingsModalOpen = $state(false);
+    let { settingsModalOpen = $bindable(), color = $bindable(), thickness = $bindable(), mode = $bindable() } = $props();
 
     function toggleSettingsModal() {
       settingsModalOpen = !settingsModalOpen;
@@ -17,7 +15,8 @@
       mode = input;
     }
 
-    const COLORS = ["#FF0033", "#FFB800", "#06C755", "#4270ED", "#000000"]
+    const PEN_COLORS = ["#FF0033", "#FFB800", "#06C755", "#4270ED", "#000000"]
+    const HIGHLIGHTER_COLORS = ["#FFF082", "#9CEEFF", "#FFC9FD", "#ABFFAE", "#FFA8B2"]
 </script>
 <style>
     .toolbar-container {
@@ -79,12 +78,22 @@
     {#if settingsModalOpen}
         <div class="settings-modal">
             <div class="color-options">
-                {#each COLORS as buttonColor }
-                    <button class="color-square" style="background-color: {buttonColor}" onclick={() => setColor(buttonColor)}/>
-                {/each}
+
+                {#if mode === "pen"}
+                    {#each PEN_COLORS as buttonColor }
+                        <button class="color-square" style="background-color: {buttonColor}" onclick={() => setColor(buttonColor)}/>
+                    {/each}
+                {:else if mode === "highlighter"}
+                    {#each HIGHLIGHTER_COLORS as buttonColor }
+                        <button class="color-square" style="background-color: {buttonColor}" onclick={() => setColor(buttonColor)}/>
+                    {/each}
+                {/if}
+
 
                 <input type="color" bind:value={color} class="color-picker">
             </div>
+
+
             <div class="thickness-row">
                 <p>{thickness}&nbsp;</p>
                 <input bind:value={thickness} type="range" min="1" max="20" style="accent-color: {color}">

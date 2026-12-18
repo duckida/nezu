@@ -36,15 +36,30 @@ export function outlineToPath(points: number[][] , closed = true) {
 }
 
 // this function written by ai:
-export function pointsToPath(points: number[][], thickness: number): string {
+export function pointsToPath(points: number[][], thickness: number, mode: string): string {
   if (points.length < 2) return ''
 
-  const outline = getStroke(points, {
-    size: thickness,
-    thinning: 0.1,
-    smoothing: 0.5,
-    streamline: 0.2,
-  })
+
+  let outline: number[][] = []
+
+  if (mode == "pen") {
+    outline = getStroke(points, {
+      size: thickness,
+      thinning: 0.1,
+      simulatePressure: false,
+      smoothing: 0.5,
+      streamline: 0.2,
+    })
+  }
+  else if (mode == "highlighter") {
+    outline = getStroke(points, {
+      size: thickness * 2,
+      simulatePressure: false,
+      thinning: 0,
+      smoothing: 0.5,
+      streamline: 0.5,
+    })
+  }
 
   return outlineToPath(outline)
 }

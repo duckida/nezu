@@ -21,8 +21,11 @@
 		penActive = false;
 	}
 
+	// toolbar variables
+	let settingsModalOpen = $state(false);
 	let color = $state('#000000');
     let thickness = $state(6);
+    let mode = $state("pen");
 </script>
 
 <style>
@@ -63,9 +66,9 @@
     <div class="page">
         <PageHeader/>
         <ZStack>
-            <div class="writing-pad-layer"><WritingPad /></div>
-            <div class="drawing-pad-layer"><DrawingPad {penActive} {color} {thickness} /></div>
-            <div class="toolbar-layer"><PenToolbar bind:color bind:thickness /></div>
+            <div class="writing-pad-layer"><WritingPad/></div>
+            <div class="drawing-pad-layer"><DrawingPad {penActive} {color} {thickness} {mode} /></div>
+            <div class="toolbar-layer"><PenToolbar bind:settingsModalOpen bind:color bind:thickness bind:mode /></div>
         </ZStack>
     </div>
 </div>
