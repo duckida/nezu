@@ -31,6 +31,12 @@
     function undo() {
       drawingPad?.undo();
     }
+
+    function handleToolbarPointerDown(event: PointerEvent) {
+    	penActive = false;
+    	event.stopPropagation();
+    	// Do not call event.preventDefault() here.
+    }
 </script>
 
 <style>
@@ -58,6 +64,13 @@
     .writing-pad-layer > :global(*) { /* tell all the children of writing pad, even in different files */
         flex: 1;
     }
+
+    .toolbar-layer {
+        pointer-events: none; /* ignore pointer events in the layer */
+    }
+    .toolbar-layer > :global(*) { /* but don't ignore them on things in the layer */
+        pointer-events:auto
+    }
 </style>
 
 <svelte:window
@@ -73,7 +86,7 @@
         <ZStack>
             <div class="writing-pad-layer"><WritingPad/></div>
             <div class="drawing-pad-layer"><DrawingPad {penActive} {color} {thickness} {mode} bind:this={drawingPad} /></div>
-            <div class="toolbar-layer"><PenToolbar bind:settingsModalOpen bind:color bind:thickness bind:mode {undo}/></div>
+            <div class="toolbar-layer" onpointerdown={handleToolbarPointerDown}><PenToolbar bind:settingsModalOpen bind:color bind:thickness bind:mode {undo}/></div>
         </ZStack>
     </div>
 </div>
