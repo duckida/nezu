@@ -1,1 +1,79 @@
- 
+<script lang="ts">
+	import DrawingPad from "#lib/ui/DrawingPad.svelte";
+	import PageHeader from "#lib/ui/PageHeader.svelte";
+	import PenToolbar from "#lib/ui/PenToolbar.svelte";
+	import Sidebar from "#lib/ui/Sidebar.svelte";
+	import WritingPad from "#lib/ui/WritingPad.svelte";
+	import ZStack from "#lib/ui/ZStack.svelte";
+
+	let penActive = $state(false);
+
+	function handleWindowPointerDown(event: PointerEvent) {
+		if (event.pointerType == "pen") {
+			penActive = true;
+			event.preventDefault();
+		} else {
+			penActive = false;
+		}
+	}
+
+	function handleWindowPointerEnd() {
+		penActive = false;
+	}
+
+	// toolbar variables
+	let settingsModalOpen = $state(false);
+	let color = $state('#000000');
+    let thickness = $state(6);
+    let mode = $state("pen");
+
+    let drawingPad;
+    function undo() {
+      drawingPad?.undo();
+    }
+</script>
+
+<style>
+    .main-panel {
+        display:flex;
+        overflow-y: auto;
+        height: 100dvh;
+        align-items: flex-start;
+    }
+    .page {
+        display:flex;
+        flex-direction: column;
+        flex: 1;
+        min-width: 0;
+        min-height: 100dvh;
+    }
+    .drawing-pad-layer {
+        position: relative;
+    }
+    .writing-pad-layer {
+        min-height: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+    .writing-pad-layer > :global(*) { /* tell all the children of writing pad, even in different files */
+        flex: 1;
+    }
+</style>
+
+<svelte:window
+	onpointerdown={handleWindowPointerDown}
+	onpointerup={handleWindowPointerEnd}
+	onpointercancel={handleWindowPointerEnd}
+/>
+
+<div class="main-panel">
+<Sidebar/>
+    <div class="page">
+        <PageHeader/>
+        <ZStack>
+            <div class="writing-pad-layer"><WritingPad/></div>
+            <div class="drawing-pad-layer"><DrawingPad {penActive} {color} {thickness} {mode} bind:this={drawingPad} /></div>
+            <div class="toolbar-layer"><PenToolbar bind:settingsModalOpen bind:color bind:thickness bind:mode {undo}/></div>
+        </ZStack>
+    </div>
+</div>
