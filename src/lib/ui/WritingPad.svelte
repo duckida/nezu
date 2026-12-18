@@ -65,19 +65,6 @@
       background: black;
       color: white;
     }
-    :global(h1) {
-        font-family: 'LINE Seed JP', sans-serif;
-        font-weight: 700;
-        font-size: 36px;
-    }
-    :global(h2) {
-        font-family: 'LINE Seed JP', sans-serif;
-        font-weight: 500;
-        font-size: 20px;
-    }
-    :global(p) {
-        font-family: 'LINE Seed JP', sans-serif;
-    }
 
     .app {
         height: 100%;
@@ -89,27 +76,27 @@
       left: 0;
       z-index: 10;
       visibility: hidden;
+      background-color: #fcfcfc;
+      border-radius: 10px;
+      outline: 1px #E8E8E8 solid;
+      box-shadow: 0px 0px 8px 1px #E8E8E8;
+      padding: 10px;
+      display:flex;
+      flex-direction: row;
+      gap: 5px;
     }
-
-    :global(.icon) {
-        display: block;
-        margin: auto;
-        width: 30px;
-        height: 30px;
-        color: darkgray;
+    :global(.bubble-icon) {
+        height:20px;
+        width:20px;
+        color: #555555;
     }
 </style>
 
 
 <div bind:this={bubbleMenu} class="bubble-menu">
   {#if editor}
-      <button onclick={(event) => {event.preventDefault(); editor.chain().focus().toggleBold().run()}}>
-        <Icon icon="mingcute:bold-line" class="icon"/>
-      </button>
-
-      <button onclick={(event) => {event.preventDefault(); editor.chain().focus().toggleItalic().run()}}>
-        <Icon icon="mingcute:italic-line" class="icon"/>
-      </button>
+      <Icon icon="mingcute:bold-line" class="bubble-icon" onclick={(event) => {event.preventDefault(); editor.chain().focus().toggleBold().run()}}/>
+    <Icon icon="mingcute:italic-line" class="bubble-icon" onclick={(event) => {event.preventDefault(); editor.chain().focus().toggleItalic().run()}}/>
   {/if}
 </div>
 

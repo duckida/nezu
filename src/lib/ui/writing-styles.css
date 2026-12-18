@@ -102,6 +102,10 @@
   font-family: 'LINE Seed JP', sans-serif;
 }
 
+.tiptap p {
+    font-family: 'LINE Seed JP', sans-serif;
+}
+
 .tiptap h1,
 .tiptap h2 {
   margin-top: 3.5rem;
