@@ -6,8 +6,9 @@
 <style>
     .z-stack {
         display:grid;
-        width: 100vw;
-        height: 100vh;
+        flex: 1;
+        min-width: 0;
+        min-height: 100%;
         isolation: isolate;
     }
 

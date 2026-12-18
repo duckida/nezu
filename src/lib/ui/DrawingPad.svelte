@@ -83,7 +83,7 @@
 />
 
 <svg bind:this={svg}
-  style="display: block; width: 100%; height: 100%; background: none; touch-action: none; pointer-events:  {penActive ? 'auto' : 'none'};"
+  style="position:absolute; inset:0; width:100%; height:100%; background:none; touch-action:none; pointer-events:{penActive ? 'auto' : 'none'};"
 >
   {#each allStrokes as s (s.id)} <!-- for each stroke (identified by ID)-->
     <path d={s.svgData} fill={s.color} /> <!-- plot its path-->

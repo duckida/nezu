@@ -5,6 +5,9 @@
     .sidebar-container {
         background-color: #F5F5F5;
         width: 20vw;
+        height: 100vh;
+        position: sticky;
+        top:0;
     }
     h1 {
         font-family: 'LINE Seed JP', sans-serif;

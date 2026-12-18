@@ -27,6 +27,20 @@
 <style>
     .main-panel {
         display:flex;
+        overflow-y: auto;
+        height: 100dvh;
+        align-items: flex-start;
+    }
+    .drawing-pad-layer {
+        position: relative;
+    }
+    .writing-pad-layer {
+        min-height: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+    .writing-pad-layer > :global(*) { /* tell all the children of writing pad, even in different files */
+        flex: 1;
     }
 </style>
 

@@ -81,6 +81,6 @@
     }
 </style>
 
-<div style="position: relative" class="app">
-  <div bind:this={element} ></div>
+<div style="position: relative; display: flex; flex-direction: column;" class="app">
+  <div bind:this={element} style="flex: 1;"></div>
 </div>
