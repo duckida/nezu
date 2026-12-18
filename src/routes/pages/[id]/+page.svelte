@@ -1,5 +1,6 @@
 <script lang="ts">
 	import DrawingPad from "#lib/ui/DrawingPad.svelte";
+	import PageHeader from "#lib/ui/PageHeader.svelte";
 	import PenToolbar from "#lib/ui/PenToolbar.svelte";
 	import Sidebar from "#lib/ui/Sidebar.svelte";
 	import WritingPad from "#lib/ui/WritingPad.svelte";
@@ -31,6 +32,13 @@
         height: 100dvh;
         align-items: flex-start;
     }
+    .page {
+        display:flex;
+        flex-direction: column;
+        flex: 1;
+        min-width: 0;
+        min-height: 100dvh;
+    }
     .drawing-pad-layer {
         position: relative;
     }
@@ -52,9 +60,12 @@
 
 <div class="main-panel">
 <Sidebar/>
-    <ZStack>
-        <div class="writing-pad-layer"><WritingPad /></div>
-        <div class="drawing-pad-layer"><DrawingPad {penActive} {color} {thickness} /></div>
-        <div class="toolbar-layer"><PenToolbar bind:color bind:thickness /></div>
-    </ZStack>
+    <div class="page">
+        <PageHeader/>
+        <ZStack>
+            <div class="writing-pad-layer"><WritingPad /></div>
+            <div class="drawing-pad-layer"><DrawingPad {penActive} {color} {thickness} /></div>
+            <div class="toolbar-layer"><PenToolbar bind:color bind:thickness /></div>
+        </ZStack>
+    </div>
 </div>
