@@ -1,16 +1,20 @@
 <script lang="ts">
     import Icon from "@iconify/svelte";
 
-    let { color = $bindable(), thickness = $bindable() } = $props();
+    let { color = $bindable(), thickness = $bindable(), mode = $bindable() } = $props();
 
-    let penModalOpen = $state(false);
+    let settingsModalOpen = $state(false);
 
-    function togglePenModal() {
-      penModalOpen = !penModalOpen;
+    function toggleSettingsModal() {
+      settingsModalOpen = !settingsModalOpen;
     }
 
     function setColor(input: string) {
       color = input;
+    }
+
+    function setMode(input: string) {
+      mode = input;
     }
 
     const COLORS = ["#FF0033", "#FFB800", "#06C755", "#4270ED", "#000000"]
@@ -47,13 +51,13 @@
         height: 30px;
         color: darkgray;
     }
-    .pen-modal {
+    .settings-modal {
         background-color: #fcfcfc;
         border-radius: 10px;
         box-shadow: 0px 0px 8px 1px #E8E8E8;
         position: fixed;
-        right:5px;
-        bottom: 60px;
+        right:60px;
+        bottom: 10px;
         display: flex;
         justify-content: center;
         align-items: center;
@@ -68,11 +72,12 @@
 </style>
 
 <div class="toolbar-container">
-    <Icon icon="ic:baseline-edit" class="icon" onclick={togglePenModal}/>
+    <Icon icon="mingcute:pencil-line" class="icon" onclick={()=> {setMode("pen"), toggleSettingsModal()}} color={mode==="pen" ? color : "darkgray"}/>
+    <Icon icon="mingcute:mark-pen-line" class="icon" onclick={()=> {setMode("highlighter"), toggleSettingsModal()}} color={mode==="highlighter" ? color : "darkgray"}/>
+    <Icon icon="mingcute:eraser-line" class="icon" onclick={()=> setMode("eraser")} color={mode==="eraser" ? "#4270ED" : "darkgray"}/>
 
-    {#if penModalOpen}
-        <div class="pen-modal">
-
+    {#if settingsModalOpen}
+        <div class="settings-modal">
             <div class="color-options">
                 {#each COLORS as buttonColor }
                     <button class="color-square" style="background-color: {buttonColor}" onclick={() => setColor(buttonColor)}/>
@@ -80,7 +85,6 @@
 
                 <input type="color" bind:value={color} class="color-picker">
             </div>
-
             <div class="thickness-row">
                 <p>{thickness}&nbsp;</p>
                 <input bind:value={thickness} type="range" min="1" max="20" style="accent-color: {color}">
