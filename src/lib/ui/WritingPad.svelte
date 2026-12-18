@@ -7,10 +7,12 @@
     import StarterKit from "@tiptap/starter-kit";
     import { Editor } from "@tiptap/core";
     import { onMount } from "svelte";
+    import BubbleMenu from '@tiptap/extension-bubble-menu';
+    import Icon from "@iconify/svelte";
 
-    // oxlint-disable-next-line
-    let element;
-    let editor;
+    let element: HTMLElement;
+    let editor = $state<Editor|null>(null);
+    let bubbleMenu: HTMLElement;
 
     onMount(() => {
       editor = new Editor({
@@ -21,6 +23,9 @@
           StarterKit,
           TaskItem.configure({ nested: true }),
           TaskList,
+          BubbleMenu.configure({
+            element: bubbleMenu,
+          }),
         ],
         content: `
               <h2>
@@ -49,8 +54,6 @@
               </blockquote>
             `,
         onTransaction: () => {
-          // force re-render so `editor.isActive` works as expected
-          // oxlint-disable-next-line no-self-assign
           editor = editor;
         },
       });
@@ -79,7 +82,36 @@
     .app {
         height: 100%;
     }
+
+    .bubble-menu {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 10;
+      visibility: hidden;
+    }
+
+    :global(.icon) {
+        display: block;
+        margin: auto;
+        width: 30px;
+        height: 30px;
+        color: darkgray;
+    }
 </style>
+
+
+<div bind:this={bubbleMenu} class="bubble-menu">
+  {#if editor}
+      <button onclick={(event) => {event.preventDefault(); editor.chain().focus().toggleBold().run()}}>
+        <Icon icon="mingcute:bold-line" class="icon"/>
+      </button>
+
+      <button onclick={(event) => {event.preventDefault(); editor.chain().focus().toggleItalic().run()}}>
+        <Icon icon="mingcute:italic-line" class="icon"/>
+      </button>
+  {/if}
+</div>
 
 <div style="position: relative; display: flex; flex-direction: column;" class="app">
   <div bind:this={element} style="flex: 1;"></div>
