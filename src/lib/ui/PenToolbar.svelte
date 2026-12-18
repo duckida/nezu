@@ -1,7 +1,7 @@
 <script lang="ts">
     import Icon from "@iconify/svelte";
 
-    let { settingsModalOpen = $bindable(), color = $bindable(), thickness = $bindable(), mode = $bindable() } = $props();
+    let { settingsModalOpen = $bindable(), color = $bindable(), thickness = $bindable(), mode = $bindable(), undo } = $props();
 
     function toggleSettingsModal() {
       settingsModalOpen = !settingsModalOpen;
@@ -71,6 +71,7 @@
 </style>
 
 <div class="toolbar-container">
+    <Icon icon="mingcute:back-2-line" class="icon" onclick={undo}/>
     <Icon icon="mingcute:pencil-line" class="icon" onclick={()=> {setMode("pen"), toggleSettingsModal()}} color={mode==="pen" ? color : "darkgray"}/>
     <Icon icon="mingcute:mark-pen-line" class="icon" onclick={()=> {setMode("highlighter"), toggleSettingsModal()}} color={mode==="highlighter" ? color : "darkgray"}/>
     <Icon icon="mingcute:eraser-line" class="icon" onclick={()=> setMode("eraser")} color={mode==="eraser" ? "#4270ED" : "darkgray"}/>

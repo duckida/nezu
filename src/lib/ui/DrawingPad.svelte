@@ -71,6 +71,10 @@
 
       allStrokes.push(finishedStroke)
     }
+
+    export function undo() {
+      allStrokes.pop();
+    }
 </script>
 
 <svelte:window
