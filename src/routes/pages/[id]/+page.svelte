@@ -7,18 +7,26 @@
 	import ZStack from "#lib/ui/ZStack.svelte";
 
 	let penActive = $state(false);
+	let penDown = false;
 
-	function handleWindowPointerDown(event: PointerEvent) {
-		if (event.pointerType == "pen") {
+	function handleWindowPointerMove(event: PointerEvent) { // on hover
+		if (event.pointerType === "pen") { // if it's a pen
 			penActive = true;
 			event.preventDefault();
-		} else {
+		}
+	}
+
+	function handleWindowPointerDown(event: PointerEvent) {
+		if (event.pointerType === "pen") {
+			penActive = true;
+			penDown = true;
+		} else if (!penDown) {
 			penActive = false;
 		}
 	}
 
-	function handleWindowPointerEnd() {
-		penActive = false;
+	function handleWindowPointerEnd(event: PointerEvent) {
+	  if (event.pointerType === "pen") { penDown = false; }
 	}
 
 	// toolbar variables
@@ -75,6 +83,7 @@
 
 <svelte:window
 	onpointerdown={handleWindowPointerDown}
+	onpointermove={handleWindowPointerMove}
 	onpointerup={handleWindowPointerEnd}
 	onpointercancel={handleWindowPointerEnd}
 />

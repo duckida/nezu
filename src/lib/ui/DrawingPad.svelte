@@ -67,6 +67,7 @@
 
 
     function endStroke(event: PointerEvent) {
+      activeId = null;
       if (event.pointerId !== activeId) return;
       if (mode == "eraser") { return; }
       if (event.pointerType != "pen") return; // make sure it's a pen
@@ -85,7 +86,6 @@
       }
 
       allStrokes.push(finishedStroke)
-      activeId = null;
     }
 
     function eraseAt(x:number, y:number, radius:number=7) {
