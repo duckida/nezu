@@ -67,8 +67,8 @@
 
 
     function endStroke(event: PointerEvent) {
-      activeId = null;
       if (event.pointerId !== activeId) return;
+      activeId = null;
       if (mode == "eraser") { return; }
       if (event.pointerType != "pen") return; // make sure it's a pen
       const c = $state.snapshot(currentStroke) // make a snapshot (prevent it proxying) then reset
