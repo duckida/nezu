@@ -6,6 +6,7 @@
     let { penActive = false, color = "#ffffff", thickness = 6, mode = "pen" } = $props(); // get input props
 
     let svg: SVGSVGElement;
+    let activeId: number | null = null; // the id of the active stroke
 
     function toLocal(e: PointerEvent): number[] { // this function is ai-generated
       const r = svg.getBoundingClientRect()
@@ -38,6 +39,8 @@
     function startStroke(event: PointerEvent) { // this happens when the pen is pressed down for the first time
       if (!(event.buttons & 1)) return // if it's more than 1 button then skip because it's not a draw action
       if (event.pointerType != "pen") return;
+      if (activeId !== null) return; // already stroking, ignore
+      activeId = event.pointerId; // set the active id so we know to continue from there
       if (!svg) return
 
       const pt = toLocal(event);
@@ -52,7 +55,7 @@
     }
 
     function extendStroke(event: PointerEvent) { // this happens when the pen is moved
-      if (!(event.buttons & 1) || event.pointerType != "pen") return // & means at least left click is there (bitwise smth), the other one checks it's a pen
+      if (event.pointerId !== activeId) return; // & means at least left click is there (bitwise smth), the other one checks it's a pen
 
       const pt = toLocal(event);
       if (mode == "eraser") { eraseAt(pt[0], pt[1]); return; }
@@ -64,6 +67,7 @@
 
 
     function endStroke(event: PointerEvent) {
+      if (event.pointerId !== activeId) return;
       if (mode == "eraser") { return; }
       if (event.pointerType != "pen") return; // make sure it's a pen
       const c = $state.snapshot(currentStroke) // make a snapshot (prevent it proxying) then reset
@@ -81,6 +85,7 @@
       }
 
       allStrokes.push(finishedStroke)
+      activeId = null;
     }
 
     function eraseAt(x:number, y:number, radius:number=7) {
