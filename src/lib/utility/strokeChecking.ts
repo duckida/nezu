@@ -19,7 +19,7 @@ function getDistanceToSegment(ix:number, iy:number, x1:number, y1:number, x2: nu
 }
 
 
-function getStrokeAt(x: number, y: number, radius: number, allStrokes) {
+export function getStrokeAt(x: number, y: number, radius: number, allStrokes) {
   let possibleStrokes = [];
 
   // this checks which strokes of all have are in the bounding box similar to the point
@@ -42,8 +42,8 @@ function getStrokeAt(x: number, y: number, radius: number, allStrokes) {
     const margin = radius + (stroke.thickness / 2);
 
     for (let i = 0; i < stroke.points.length - 1; i++) { // iterates through the points in a stroke
-      const [x1, y1] = stroke[i] // the first point
-      const [x2, y2] = stroke[i + 1] // the next point
+      const [x1, y1] = stroke.points[i] // the first point
+      const [x2, y2] = stroke.points[i + 1] // the next point
 
       if (getDistanceToSegment(x, y, x1, y1, x2, y2) <= margin) { // ooh we found one that matches
         return stroke; // return it

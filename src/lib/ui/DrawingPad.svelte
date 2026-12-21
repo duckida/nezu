@@ -1,6 +1,7 @@
 <script lang="ts">
     import { pointsToPath } from '#lib/utility/parseDrawing.ts';
     import { getBoundingBox, type BBox } from '#lib/utility/boundingBox.ts';
+    import { getStrokeAt } from '#lib/utility/strokeChecking.ts';
 
     let { penActive = false, color = "#ffffff", thickness = 6, mode = "pen" } = $props(); // get input props
 
@@ -39,21 +40,31 @@
       if (event.pointerType != "pen") return;
       if (!svg) return
 
+      const pt = toLocal(event);
+      if (mode == "eraser") { eraseAt(pt[0], pt[1]); return; }
+
       currentStroke = { // initialize the currentstroke as a draft instead of null
         thickness: thickness,
         color: color,
-        points: [toLocal(event)], // the event converted to local position on the page
+        points: [pt], // the event converted to local position on the page
         mode: mode
       };
     }
 
     function extendStroke(event: PointerEvent) { // this happens when the pen is moved
-      if (!(event.buttons & 1) || !currentStroke) return // & means at least left click is there (bitwise smth), the other one checks currentstroke exists
-      if (event.pointerType != "pen") return; // make sure it's a pen
+      if (!(event.buttons & 1) || event.pointerType != "pen") return // & means at least left click is there (bitwise smth), the other one checks it's a pen
+
+      const pt = toLocal(event);
+      if (mode == "eraser") { eraseAt(pt[0], pt[1]); return; }
+
+      if (!currentStroke) return;
+
       currentStroke.points.push(toLocal(event)) // add to the list
     }
 
+
     function endStroke(event: PointerEvent) {
+      if (mode == "eraser") { return; }
       if (event.pointerType != "pen") return; // make sure it's a pen
       const c = $state.snapshot(currentStroke) // make a snapshot (prevent it proxying) then reset
       currentStroke = null;
@@ -70,6 +81,12 @@
       }
 
       allStrokes.push(finishedStroke)
+    }
+
+    function eraseAt(x:number, y:number, radius:number=7) {
+      const stroke = getStrokeAt(x, y, radius, allStrokes);
+      const indexOfStroke = allStrokes.indexOf(stroke);
+      if (indexOfStroke != -1) { allStrokes.splice(indexOfStroke, 1) } // 2nd means remove 1 item only
     }
 
     export function undo() {
