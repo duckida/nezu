@@ -62,7 +62,7 @@
 
       if (!currentStroke) return;
 
-      currentStroke.points.push(toLocal(event)) // add to the list
+      currentStroke.points.push(pt) // add to the list
     }
 
 
