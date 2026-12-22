@@ -95,8 +95,14 @@
 
 <div bind:this={bubbleMenu} class="bubble-menu">
   {#if editor}
+      <!-- BIU -->
       <Icon icon="mingcute:bold-line" class="bubble-icon" onclick={(event) => {event.preventDefault(); editor.chain().focus().toggleBold().run()}}/>
-    <Icon icon="mingcute:italic-line" class="bubble-icon" onclick={(event) => {event.preventDefault(); editor.chain().focus().toggleItalic().run()}}/>
+      <Icon icon="mingcute:italic-line" class="bubble-icon" onclick={(event) => {event.preventDefault(); editor.chain().focus().toggleItalic().run()}}/>
+
+      <!-- H1234 -->
+      {#each [1,2,3,4] as const as level}
+        <Icon icon="mingcute:heading-{level}-line" class="bubble-icon" onclick={(event) => {event.preventDefault(); editor.chain().focus().toggleHeading({ level: level }).run()}}/>
+      {/each}
   {/if}
 </div>
 
