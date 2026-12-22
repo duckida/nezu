@@ -12,7 +12,10 @@
   overflow-wrap: break-word;
   padding:10px;
   height: 100%;
+  padding-left: 30px;
 }
+
+
 
 .tiptap > :first-child { margin-top: 0; }
 .tiptap > :last-child  { margin-bottom: 0; }
@@ -105,6 +108,7 @@
 .tiptap p {
     font-family: 'LINE Seed JP', sans-serif;
 }
+
 
 .tiptap h1,
 .tiptap h2 {

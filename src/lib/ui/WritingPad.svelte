@@ -9,10 +9,15 @@
     import { onMount } from "svelte";
     import BubbleMenu from '@tiptap/extension-bubble-menu';
     import Icon from "@iconify/svelte";
+    import { offset } from '@floating-ui/dom';
+    import { DragHandle } from '@tiptap/extension-drag-handle'
+
+    import '@fontsource/line-seed-jp/700.css';
 
     let element: HTMLElement;
     let editor = $state<Editor|null>(null);
     let bubbleMenu: HTMLElement;
+    let dragHandle: HTMLElement;
 
     onMount(() => {
       editor = new Editor({
@@ -23,6 +28,14 @@
           StarterKit,
           TaskItem.configure({ nested: true }),
           TaskList,
+          DragHandle.configure(
+            {render: () => dragHandle,
+              nested: {edgeDetection: "none"},
+              computePositionConfig: {
+                  placement: 'left-start',
+                  middleware: [offset(10)],
+                },
+            }),
           BubbleMenu.configure({
             element: bubbleMenu,
           }),
@@ -68,6 +81,7 @@
 
     .app {
         height: 100%;
+        margin:5px;
     }
 
     .bubble-menu {
@@ -90,6 +104,20 @@
         width:20px;
         color: #555555;
     }
+
+    :global(.drag-handle) {
+        border-radius: 5px;
+        width:20px;
+        height: 1.7em;
+        display:flex;
+        align-items: center;
+        cursor: grab;
+    }
+
+    :global(.drag-handle:hover) {
+        background-color:#E8E8E866;
+        transition: 0.2s;
+    }
 </style>
 
 
@@ -104,6 +132,10 @@
         <Icon icon="mingcute:heading-{level}-line" class="bubble-icon" onclick={(event) => {event.preventDefault(); editor.chain().focus().toggleHeading({ level: level }).run()}}/>
       {/each}
   {/if}
+</div>
+
+<div bind:this={dragHandle} class="drag-handle">
+  <Icon icon="mingcute:dots-fill" class="bubble-icon" />
 </div>
 
 <div style="position: relative; display: flex; flex-direction: column;" class="app">
