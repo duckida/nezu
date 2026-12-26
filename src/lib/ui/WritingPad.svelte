@@ -14,8 +14,10 @@
 
     import '@fontsource/line-seed-jp/700.css';
 
+    let { editor = $bindable() } = $props()
+
     let element: HTMLElement;
-    let editor = $state<Editor|null>(null);
+    // let editor = $state<Editor|null>(null);
     let bubbleMenu: HTMLElement;
     let dragHandle: HTMLElement;
 

@@ -45,6 +45,13 @@
     	event.stopPropagation();
     	// Do not call event.preventDefault() here.
     }
+
+    let editor = $state.raw();
+
+    function save() {
+      const tiptapContent = editor.getJSON();
+      console.log(tiptapContent)
+    }
 </script>
 
 <style>
@@ -91,11 +98,13 @@
 <div class="main-panel">
 <Sidebar/>
     <div class="page">
-        <PageHeader/>
+        <PageHeader {save}/>
         <ZStack>
-            <div class="writing-pad-layer"><WritingPad/></div>
+            <div class="writing-pad-layer"><WritingPad bind:editor /></div>
             <div class="drawing-pad-layer"><DrawingPad {penActive} {color} {thickness} {mode} bind:this={drawingPad} /></div>
-            <div class="toolbar-layer" onpointerdown={handleToolbarPointerDown}><PenToolbar bind:settingsModalOpen bind:color bind:thickness bind:mode {undo}/></div>
+            <div class="toolbar-layer" onpointerdown={handleToolbarPointerDown}>
+                <PenToolbar bind:settingsModalOpen bind:color bind:thickness bind:mode {undo}/>
+            </div>
         </ZStack>
     </div>
 </div>
