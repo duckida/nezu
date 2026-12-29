@@ -97,6 +97,10 @@
     export function undo() {
       allStrokes.pop();
     }
+
+    export function getJSON() { // exports all strokes
+      return allStrokes;
+    }
 </script>
 
 <svelte:window

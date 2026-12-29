@@ -1,13 +1,28 @@
 <script lang="ts">
+   	import { page } from '$app/state';
+	import { onMount } from 'svelte';
 	import DrawingPad from "#lib/ui/DrawingPad.svelte";
 	import PageHeader from "#lib/ui/PageHeader.svelte";
 	import PenToolbar from "#lib/ui/PenToolbar.svelte";
 	import Sidebar from "#lib/ui/Sidebar.svelte";
 	import WritingPad from "#lib/ui/WritingPad.svelte";
 	import ZStack from "#lib/ui/ZStack.svelte";
+	import { writeDocument, readDocument } from '#lib/utility/indexedDb.ts'
+	import type Page from '#lib/types/page.ts'
+
+
+	let pageContent: Page = $state({
+	    pageId: "0",
+	    title: "title",
+        writingContent: "",
+        drawingContent: "",
+        emoji: "📝",
+        subject: "",
+        dateCreated: new Date("2000-01-01"),
+        dateModified: new Date()
+	})
 
 	let editor = $state.raw();
-    let pageTitle = $state("title here")
     let drawingPad;
 
 	let penActive = $state(false);
@@ -50,9 +65,22 @@
     	// Do not call event.preventDefault() here.
     }
 
-    function save() {
-      const tiptapContent = editor.getJSON();
-      console.log(tiptapContent)
+   	onMount(async () => {
+      pageContent.pageId = page.params.slug; // get the url slug like pages/1123 and make that pageId
+      const doc = await readDocument(pageContent.pageId);
+      if (doc) { pageContent = doc }
+	});
+
+
+    async function save() {
+      const pageToSave: Page = {
+        ...$state.snapshot(pageContent), // everything we have so far
+    	writingContent: editor.getJSON(), // add the latest editor content
+    	drawingContent: drawingPad.getJSON(), // & drawing content
+    	dateModified: new Date() // and timestamp
+      };
+
+      const writeRequest = await writeDocument(pageToSave);
     }
 </script>
 
@@ -100,7 +128,7 @@
 <div class="main-panel">
 <Sidebar/>
     <div class="page">
-        <PageHeader {save} bind:pageTitle/>
+        <PageHeader {save} bind:title={pageContent.title}/>
         <ZStack>
             <div class="writing-pad-layer"><WritingPad bind:editor /></div>
             <div class="drawing-pad-layer"><DrawingPad {penActive} {color} {thickness} {mode} bind:this={drawingPad} /></div>
