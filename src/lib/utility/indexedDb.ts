@@ -1,21 +1,50 @@
-function writeDocument(pageId, writingContent, drawingContent) {
-  const request = indexedDB.open('notes', 0);
+import type Page from '#lib/types/page.ts'
 
-  request.onupgradeneeded = (event) => {
-      const db = event.target.result;
-      // create the store on first open, keyed by the 'id' field
-      const store = db.createObjectStore('todos', { keyPath: 'id' });
-      // add a secondary index so we can query by priority later
-      store.createIndex('priority', 'priority', { unique: false });
-  };
+function openDb() {
+  return new Promise((resolve, reject) => {
+    const request = indexedDB.open('notes', 1);
 
-  let db;
-  request.onsuccess = (event) => {
-      db = event.target.result; // the database is ready to use here
-  };
+    request.onupgradeneeded = () => {
+        const db = request.result;
+        // create the store on first open, keyed by the 'pageId' field
+        const store = db.createObjectStore('notes', { keyPath: 'pageId' });
+    };
 
-  request.onerror = (event) => {
-      console.error('Could not open the database', event.target.error);
-  };
+    request.onerror = () => {
+        console.error('Could not open the database', request.error);
+        reject(request.error);
+    };
 
+    request.onsuccess = () => {
+      resolve(request.result); // this is the db
+    }
+  });
+}
+
+export function writeDocument(page: Page) {
+  return new Promise((resolve, reject) => {
+    const db = await openDb();
+
+    const transaction = db.transaction('notes', 'readwrite');
+    const store = transaction.objectStore('notes'); // open our notes store
+
+    const putRequest = store.put(page);
+
+    putRequest.onerror = () => { reject(putRequest.error) }
+    putRequest.onsuccess = () => { resolve(putRequest.result) }
+    });
+}
+
+export function readDocument(pageId: string) {
+  return new Promise((resolve, reject) => {
+    const db = await openDb();
+
+    const transaction = db.transaction('notes', 'readonly');
+    const store = transaction.objectStore('notes'); // open our notes store
+
+    const getRequest = store.get(pageId);
+
+    getRequest.onerror = () => { reject(getRequest.error) }
+    getRequest.onsuccess = () => { resolve(getRequest.result) }
+  });
 }
