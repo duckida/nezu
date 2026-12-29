@@ -15,7 +15,7 @@
 	    pageId: "0",
 	    title: "title",
         writingContent: "",
-        drawingContent: "",
+        drawingContent: [],
         emoji: "📝",
         subject: "",
         dateCreated: new Date("2000-01-01"),

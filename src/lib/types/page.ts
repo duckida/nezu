@@ -1,7 +1,7 @@
 type Page = { // a stroke in progress
   pageId: string
   textContent: string
-  drawingContent: string
+  drawingContent: []
   title: string
   emoji: string
   subject: string

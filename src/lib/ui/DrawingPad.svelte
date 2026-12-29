@@ -99,7 +99,7 @@
     }
 
     export function getJSON() { // exports all strokes
-      return allStrokes;
+      return $state.snapshot(allStrokes);
     }
 
     export function setContent(content) {
