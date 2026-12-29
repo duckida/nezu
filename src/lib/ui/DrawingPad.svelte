@@ -101,6 +101,10 @@
     export function getJSON() { // exports all strokes
       return allStrokes;
     }
+
+    export function setContent(content) {
+      allStrokes = content;
+    }
 </script>
 
 <svelte:window

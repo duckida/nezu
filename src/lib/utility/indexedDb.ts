@@ -1,6 +1,6 @@
 import type Page from '#lib/types/page.ts'
 
-function openDb() {
+async function openDb() {
   return new Promise((resolve, reject) => {
     const request = indexedDB.open('notes', 1);
 
@@ -21,10 +21,9 @@ function openDb() {
   });
 }
 
-export function writeDocument(page: Page) {
+export async function writeDocument(page: Page) {
+  const db = await openDb();
   return new Promise((resolve, reject) => {
-    const db = await openDb();
-
     const transaction = db.transaction('notes', 'readwrite');
     const store = transaction.objectStore('notes'); // open our notes store
 
@@ -35,9 +34,9 @@ export function writeDocument(page: Page) {
     });
 }
 
-export function readDocument(pageId: string) {
+export async function readDocument(pageId: string) {
+  const db = await openDb();
   return new Promise((resolve, reject) => {
-    const db = await openDb();
 
     const transaction = db.transaction('notes', 'readonly');
     const store = transaction.objectStore('notes'); // open our notes store

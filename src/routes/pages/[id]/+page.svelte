@@ -22,7 +22,7 @@
         dateModified: new Date()
 	})
 
-	let editor = $state.raw();
+	let writingPad = $state.raw();
     let drawingPad;
 
 	let penActive = $state(false);
@@ -66,19 +66,25 @@
     }
 
    	onMount(async () => {
-      pageContent.pageId = page.params.slug; // get the url slug like pages/1123 and make that pageId
+      pageContent.pageId = page.params.id; // get the url slug like pages/1123 and make that pageId
+      console.log(page.params.id);
       const doc = await readDocument(pageContent.pageId);
-      if (doc) { pageContent = doc }
+      if (doc) {
+        pageContent = doc;
+        drawingPad.setContent(pageContent.drawingContent);
+        writingPad.commands.setContent(pageContent.writingContent);
+        // TODO: make sure you push the content to the writing pad
+      }
 	});
-
 
     async function save() {
       const pageToSave: Page = {
         ...$state.snapshot(pageContent), // everything we have so far
-    	writingContent: editor.getJSON(), // add the latest editor content
-    	drawingContent: drawingPad.getJSON(), // & drawing content
+    	writingContent: writingPad.getJSON(), // add the latest writingPad content
+    	drawingContent: $state.snapshot(drawingPad.getJSON()), // & drawing content
     	dateModified: new Date() // and timestamp
       };
+      console.log(pageToSave);
 
       const writeRequest = await writeDocument(pageToSave);
     }
@@ -130,7 +136,7 @@
     <div class="page">
         <PageHeader {save} bind:title={pageContent.title}/>
         <ZStack>
-            <div class="writing-pad-layer"><WritingPad bind:editor /></div>
+            <div class="writing-pad-layer"><WritingPad bind:editor={writingPad} /></div>
             <div class="drawing-pad-layer"><DrawingPad {penActive} {color} {thickness} {mode} bind:this={drawingPad} /></div>
             <div class="toolbar-layer" onpointerdown={handleToolbarPointerDown}>
                 <PenToolbar bind:settingsModalOpen bind:color bind:thickness bind:mode {undo}/>
