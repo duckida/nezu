@@ -6,8 +6,19 @@
 	import WritingPad from "#lib/ui/WritingPad.svelte";
 	import ZStack from "#lib/ui/ZStack.svelte";
 
+	let editor = $state.raw();
+    let pageTitle = $state("title here")
+    let drawingPad;
+
 	let penActive = $state(false);
 	let penDown = false;
+
+	// toolbar variables
+	let settingsModalOpen = $state(false);
+	let color = $state('#000000');
+    let thickness = $state(6);
+    let mode = $state("pen");
+
 
 	function handleWindowPointerMove(event: PointerEvent) { // on hover
 		if (event.pointerType === "pen") { // if it's a pen
@@ -29,13 +40,6 @@
 	  if (event.pointerType === "pen") { penDown = false; }
 	}
 
-	// toolbar variables
-	let settingsModalOpen = $state(false);
-	let color = $state('#000000');
-    let thickness = $state(6);
-    let mode = $state("pen");
-
-    let drawingPad;
     function undo() {
       drawingPad?.undo();
     }
@@ -45,8 +49,6 @@
     	event.stopPropagation();
     	// Do not call event.preventDefault() here.
     }
-
-    let editor = $state.raw();
 
     function save() {
       const tiptapContent = editor.getJSON();
@@ -98,7 +100,7 @@
 <div class="main-panel">
 <Sidebar/>
     <div class="page">
-        <PageHeader {save}/>
+        <PageHeader {save} bind:pageTitle/>
         <ZStack>
             <div class="writing-pad-layer"><WritingPad bind:editor /></div>
             <div class="drawing-pad-layer"><DrawingPad {penActive} {color} {thickness} {mode} bind:this={drawingPad} /></div>

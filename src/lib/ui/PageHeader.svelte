@@ -1,7 +1,7 @@
 <script>
   import Icon from "@iconify/svelte";
 
-  let { save } = $props();
+  let { save, pageTitle = $bindable() } = $props();
 
 
 </script>
@@ -29,11 +29,15 @@
         margin-left: auto;
         display: flex;
     }
+
+    h1 {
+        outline: none;
+    }
 </style>
 
 
 <div class="header-container">
-    <h1>Page title</h1>
+    <h1 contenteditable="true" bind:textContent={pageTitle}></h1>
     <div class="header-icon-container">
         <Icon icon="mingcute:hard-drive-download-line" class="icon" onclick={save}/>
         <Icon icon="mingcute:more-1-line" class="icon"/>
