@@ -9,12 +9,13 @@
 	import ZStack from "#lib/ui/ZStack.svelte";
 	import { writeDocument, readDocument } from '#lib/utility/indexedDb.ts'
 	import type Page from '#lib/types/page.ts'
+	import Message from '#lib/ui/Message.svelte';
 
 
 	let pageContent: Page = $state({
 	    pageId: "0",
 	    title: "title",
-        writingContent: "",
+        textContent: "",
         drawingContent: [],
         emoji: "📝",
         subject: "",
@@ -28,12 +29,23 @@
 	let penActive = $state(false);
 	let penDown = false;
 
+	let message = $state("");
+	let messageShowing = $state(false);
+
 	// toolbar variables
 	let settingsModalOpen = $state(false);
 	let color = $state('#000000');
     let thickness = $state(6);
     let mode = $state("pen");
 
+    // action handling
+    function handleWindowKeyDown(event: KeyboardEvent) {
+      if ((event.metaKey || event.ctrlKey) && (event.key.toLowerCase() === "s")) {
+        event.preventDefault()
+        if (!event.repeat) {save()};
+
+      }
+    }
 
 	function handleWindowPointerMove(event: PointerEvent) { // on hover
 		if (event.pointerType === "pen") { // if it's a pen
@@ -55,14 +67,14 @@
 	  if (event.pointerType === "pen") { penDown = false; }
 	}
 
-    function undo() {
-      drawingPad?.undo();
-    }
-
-    function handleToolbarPointerDown(event: PointerEvent) {
+	function handleToolbarPointerDown(event: PointerEvent) {
     	penActive = false;
     	event.stopPropagation();
     	// Do not call event.preventDefault() here.
+    }
+
+    function undo() {
+      drawingPad?.undo();
     }
 
    	onMount(async () => {
@@ -72,21 +84,25 @@
       if (doc) {
         pageContent = doc;
         drawingPad.setContent(pageContent.drawingContent);
-        writingPad.commands.setContent(pageContent.writingContent);
+        writingPad.commands.setContent(pageContent.textContent);
         // TODO: make sure you push the content to the writing pad
       }
 	});
 
     async function save() {
+      message = "Saved";
+      messageShowing = true;
       const pageToSave: Page = {
         ...$state.snapshot(pageContent), // everything we have so far
-    	writingContent: writingPad.getJSON(), // add the latest writingPad content
+    	textContent: writingPad.getJSON(), // add the latest writingPad content
     	drawingContent: $state.snapshot(drawingPad.getJSON()), // & drawing content
     	dateModified: new Date() // and timestamp
       };
       console.log(pageToSave);
 
       const writeRequest = await writeDocument(pageToSave);
+      message = "";
+      messageShowing = false;
     }
 </script>
 
@@ -103,6 +119,11 @@
         flex: 1;
         min-width: 0;
         min-height: 100dvh;
+    }
+    .message {
+        position: absolute;
+        top: 5%;
+        right: 50%;
     }
     .drawing-pad-layer {
         position: relative;
@@ -129,11 +150,15 @@
 	onpointermove={handleWindowPointerMove}
 	onpointerup={handleWindowPointerEnd}
 	onpointercancel={handleWindowPointerEnd}
+	onkeydown={handleWindowKeyDown}
 />
 
 <div class="main-panel">
 <Sidebar/>
     <div class="page">
+        {#if messageShowing}
+            <div class="message"><Message bind:message/></div>
+        {/if}
         <PageHeader {save} bind:title={pageContent.title}/>
         <ZStack>
             <div class="writing-pad-layer"><WritingPad bind:editor={writingPad} /></div>
