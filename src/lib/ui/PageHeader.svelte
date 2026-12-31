@@ -29,15 +29,20 @@
         margin-left: auto;
         display: flex;
     }
-
-    h1 {
-        outline: none;
+    h1 input {
+        font: inherit;
+        outline:none;
+        border:none;
+        field-sizing: content;
+        line-height: 1.4;
     }
 </style>
 
 
 <div class="header-container">
-    <h1 contenteditable="true" bind:textContent={title}></h1>
+    <h1>
+        <input type="text" bind:value={title}/>
+    </h1>
     <div class="header-icon-container">
         <Icon icon="mingcute:hard-drive-download-line" class="icon" onclick={save}/>
         <Icon icon="mingcute:more-1-line" class="icon"/>
