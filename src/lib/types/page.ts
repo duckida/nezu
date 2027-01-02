@@ -1,4 +1,4 @@
-type Page = { // a stroke in progress
+type Page = {
   pageId: string
   textContent: string
   drawingContent: []

@@ -2,8 +2,9 @@
     import { pointsToPath } from '#lib/utility/parseDrawing.ts';
     import { getBoundingBox, type BBox } from '#lib/utility/boundingBox.ts';
     import { getStrokeAt } from '#lib/utility/strokeChecking.ts';
+    import type PenSettings from '#lib/types/penSettings.ts';
 
-    let { penActive = false, color = "#ffffff", thickness = 6, mode = "pen" } = $props(); // get input props
+    let { penActive = false, currentPenSettings, mode = "pen" } = $props(); // get input props
 
     let svg: SVGSVGElement;
     let activeId: number | null = null; // the id of the active stroke
@@ -47,8 +48,8 @@
       if (mode == "eraser") { eraseAt(pt[0], pt[1]); return; }
 
       currentStroke = { // initialize the currentstroke as a draft instead of null
-        thickness: thickness,
-        color: color,
+        thickness: currentPenSettings.thickness,
+        color: currentPenSettings.color,
         points: [pt], // the event converted to local position on the page
         mode: mode
       };

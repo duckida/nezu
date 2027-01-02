@@ -10,6 +10,7 @@
 	import { writeDocument, readDocument } from '#lib/utility/indexedDb.ts'
 	import type Page from '#lib/types/page.ts'
 	import Message from '#lib/ui/Message.svelte';
+	import type PenSettings from '#lib/types/penSettings.ts';
 
 
 	let pageContent: Page = $state({
@@ -34,8 +35,12 @@
 
 	// toolbar variables
 	let settingsModalOpen = $state(false);
-	let color = $state('#000000');
-    let thickness = $state(6);
+
+	let currentPenSettings = $state<PenSettings>({
+	  color: '#000000',
+	  thickness: 3
+	})
+
     let mode = $state("pen");
 
     // action handling
@@ -162,9 +167,9 @@
         <PageHeader {save} bind:title={pageContent.title}/>
         <ZStack>
             <div class="writing-pad-layer"><WritingPad bind:editor={writingPad} /></div>
-            <div class="drawing-pad-layer"><DrawingPad {penActive} {color} {thickness} {mode} bind:this={drawingPad} /></div>
+            <div class="drawing-pad-layer"><DrawingPad {penActive} {currentPenSettings} {mode} bind:this={drawingPad} /></div>
             <div class="toolbar-layer" onpointerdown={handleToolbarPointerDown}>
-                <PenToolbar bind:settingsModalOpen bind:color bind:thickness bind:mode {undo}/>
+                <PenToolbar bind:settingsModalOpen bind:currentPenSettings bind:mode {undo}/>
             </div>
         </ZStack>
     </div>
