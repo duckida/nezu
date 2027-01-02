@@ -29,6 +29,10 @@
         bottom: 5px;
         text-align: center;
         padding: 10px;
+        opacity:0.5;
+    }
+    :global(.toolbar-container:hover) {
+        opacity:1;
     }
     .color-picker {
         height: 20px;
